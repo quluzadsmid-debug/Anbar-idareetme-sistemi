@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="WarehouseApp.Business/WarehouseApp.Business.csproj" />
+  <Project Path="WarehouseApp.DataAccess/WarehouseApp.DataAccess.csproj" />
+  <Project Path="WarehouseApp.Entities/WarehouseApp.Entities.csproj" />
+  <Project Path="WarehouseApp.UI/WarehouseApp.UI.csproj" />
+</Solution>
