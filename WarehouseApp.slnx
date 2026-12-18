@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="WarehouseApp.Business/WarehouseApp.Business.csproj" />
-  <Project Path="WarehouseApp.DataAccess/WarehouseApp.DataAccess.csproj" />
-  <Project Path="WarehouseApp.Entities/WarehouseApp.Entities.csproj" />
-  <Project Path="WarehouseApp.UI/WarehouseApp.UI.csproj" />
+  <Project Path="WarehouseApp.Business/WarehouseApp.Business.csproj" Id="86d6041d-bf34-4331-8c1a-95dba28a0825" />
+  <Project Path="WarehouseApp.DataAccess/WarehouseApp.DataAccess.csproj" Id="1cf3dc56-fd7b-467c-90ec-d6cda96e05bd" />
+  <Project Path="WarehouseApp.Entities/WarehouseApp.Entities.csproj" Id="d1715702-b299-43f4-8272-8b479aed765c" />
+  <Project Path="WarehouseApp.UI/WarehouseApp.UI.csproj" Id="09f0c270-e4b9-4305-bce5-46b4df98ad4b" />
 </Solution>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using WarehouseApp.Business;
 using WarehouseApp.Entities;
@@ -12,6 +13,7 @@ namespace WarehouseApp.UI
         public Form4()
         {
             InitializeComponent();
+            dgvMovements.CellFormatting += DgvMovements_CellFormatting;
         }
 
         private void Form4_Load(object sender, EventArgs e)
@@ -28,6 +30,36 @@ namespace WarehouseApp.UI
 
             dgvMovements.DataSource = _service.GetMovements();
             if (dgvMovements.Columns["ProductId"] != null) dgvMovements.Columns["ProductId"].Visible = false;
+        }
+
+        private void DgvMovements_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.Value == null) return;
+
+            string colName = dgvMovements.Columns[e.ColumnIndex].Name;
+
+            if (colName == "MovementType")
+            {
+                string val = e.Value.ToString();
+                e.CellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                e.CellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+
+                if (val == "Medaxil")
+                {
+                    e.CellStyle.BackColor = Color.FromArgb(220, 252, 231); // Yasil
+                    e.CellStyle.ForeColor = Color.FromArgb(21, 128, 61);
+                }
+                else if (val == "Mexaric")
+                {
+                    e.CellStyle.BackColor = Color.FromArgb(254, 226, 226); // Qirmizi
+                    e.CellStyle.ForeColor = Color.FromArgb(185, 28, 28);
+                }
+            }
+            else if (colName == "Quantity")
+            {
+                e.CellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                e.CellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -53,6 +85,11 @@ namespace WarehouseApp.UI
             {
                 MessageBox.Show(ex.Message, "Xeta", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
